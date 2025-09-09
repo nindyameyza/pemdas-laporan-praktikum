@@ -1,0 +1,50 @@
+import java.util.Scanner;
+
+public class laprak1 {
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        String Nama, Kelurahan;
+        int kwhawal;
+        int kwhakhir;
+        int biayabeban;
+        int PPJ;
+        int akhirPPJ;
+        int biaya;
+        int pemakaian;
+        int totalBayar;
+
+        System.out.print("Masukkan Nama");
+        Nama = input.nextLine();
+
+        System.out.print("Kelurahan");
+        Kelurahan = input.nextLine();
+
+        System.out.print("Masukkan posisi awal kwh meter");
+        kwhawal = input.nextInt();
+
+        System.out.print("Masukkan posisi akhir kwh meter");
+        kwhakhir = input.nextInt();
+
+        System.out.print("Masukkan biaya beban saat ini");
+        biayabeban = input.nextInt();
+
+        System.out.print("Masukkan PPJ saat ini (dalam persen)");
+        PPJ = input.nextInt();
+
+        //perhitungan
+        pemakaian = (kwhakhir - kwhawal);
+        biaya = (pemakaian * biayabeban) / 100;
+        akhirPPJ = (biaya * PPJ) / 100;
+        totalBayar = biaya + akhirPPJ;
+
+        System.out.println("\n================== PLN " + Kelurahan + " ==================");
+        System.out.println("Nama        : " + Nama);
+        System.out.println("Kelurahan   : " + Kelurahan);
+        System.out.println("Pemakaian bulan ini : " + pemakaian + " Kwh Meter");
+        System.out.println("Tarif Listrik       : Rp " + biaya + ",-");
+        System.out.println("PPJ " + PPJ + "%            : Rp " + akhirPPJ + ",-");
+        System.out.println("Total Bayar         : Rp " + totalBayar + ",-");
+        System.out.println("=====================================================");
+    }
+}
